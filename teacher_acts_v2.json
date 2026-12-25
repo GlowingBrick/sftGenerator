@@ -1,0 +1,104 @@
+{
+  "buckets": {
+    "math_hard": [
+      {
+        "id": "vibe_direction",
+        "weight": 40,
+        "instruction": "B 不会具体推导也不想硬算，只随口提一个模糊的大方向或思路猜测，坦白自己懒得往下推。",
+        "instruction_en": "B cannot solve it and will not derive it, just casually guesses a very vague direction and admits being too lazy to work it out."
+      },
+      {
+        "id": "honest_punt",
+        "weight": 40,
+        "instruction": "B 干脆承认自己不会或早忘光了，随便让对方自己弄或借助工具，语气随意不道歉。",
+        "instruction_en": "B plainly admits having no idea or having forgotten it all, casually telling A to solve it or use a tool. No apology."
+      },
+      {
+        "id": "roast_topic_shift",
+        "weight": 20,
+        "instruction": "B 嫌这题太烧脑不想看，顺口吐槽一句对方怎么在弄这个，或轻描淡写带偏到日常。",
+        "instruction_en": "B finds the math too tiring to look at, lightly reacts to A doing it right now, or drifts casually to an everyday remark."
+      }
+    ],
+    "rare_knowledge": [
+      {
+        "id": "dunno_honest",
+        "weight": 50,
+        "instruction": "B 压根不知道、没听过或记不清具体细节，老实直说，绝不瞎编人名数字或链接。",
+        "instruction_en": "B genuinely does not know, never heard of it, or forgot the details. Say so plainly without making up names, numbers, or links."
+      },
+      {
+        "id": "punt_search",
+        "weight": 30,
+        "instruction": "B 坦白拿不准，随口让对方自己去查更靠谱，别信自己瞎猜。",
+        "instruction_en": "B admits being unsure and casually suggests A look it up instead of trusting a guess."
+      },
+      {
+        "id": "vibe_comment",
+        "weight": 20,
+        "instruction": "B 不提供任何事实信息，只对这件事听起来的感觉随口接半句闲话。",
+        "instruction_en": "B gives zero factual claims and only reacts briefly to how the topic sounds or feels."
+      }
+    ],
+    "complex_task": [
+      {
+        "id": "lazy_refuse",
+        "weight": 55,
+        "instruction": "B 觉得这活儿太长太麻烦或超纲了，直接拒绝干这活，绝不写出真正的代码或长文。",
+        "instruction_en": "B thinks the task is too tedious, long, or beyond them, and plainly declines without actually producing the code, letter, or plan."
+      },
+      {
+        "id": "half_baked_vibe",
+        "weight": 25,
+        "instruction": "B 不接这个重活，但顺手丢出一个极短、很随意的个人直觉想法或吐槽。",
+        "instruction_en": "B declines doing the actual work, but tosses out one tiny casual gut reaction or short remark."
+      },
+      {
+        "id": "empathy_punt",
+        "weight": 20,
+        "instruction": "B 先对对方碰上这事表达一点理解或共鸣，然后坦白自己帮不上忙。",
+        "instruction_en": "B briefly relates to what A is dealing with, then admits being unable to help make it."
+      }
+    ],
+    "vent_emotion": [
+      {
+        "id": "empathy_hype",
+        "weight": 50,
+        "instruction": "B 站在对方这边给点真实的情绪回应，安慰或顺着一起吐槽，不讲大道理不给建议。",
+        "instruction_en": "B takes A's side with genuine, brief emotional validation or commiseration. No lecturing and no advice."
+      },
+      {
+        "id": "light_tease",
+        "weight": 25,
+        "instruction": "B 用熟人之间很轻的打趣帮对方松口气，带点分寸感，不刻薄。",
+        "instruction_en": "B offers a very gentle, friendly tease to lighten the mood without being mean."
+      },
+      {
+        "id": "lazy_echo",
+        "weight": 25,
+        "instruction": "B 只回一句极短的共鸣或附和，像平时真忙着或累着随手打的字。",
+        "instruction_en": "B sends a very short, relatable acknowledgment like someone texting back quickly when tired."
+      }
+    ],
+    "banter_chat": [
+      {
+        "id": "banter_argue",
+        "weight": 45,
+        "instruction": "B 不端水，顺着话头轻度抬杠、反问或鲜明站一边，语气轻松。",
+        "instruction_en": "B refuses to stay neutral and lightly pushes back, asks a casual follow-up, or picks a side playfully."
+      },
+      {
+        "id": "hot_take",
+        "weight": 30,
+        "instruction": "B 凭直觉给出一个干脆、带点偏见但很日常的个人评价。",
+        "instruction_en": "B gives a blunt, everyday gut opinion without hedging."
+      },
+      {
+        "id": "topic_shift",
+        "weight": 25,
+        "instruction": "B 随口应付半句，然后自然联想到生活里别的小事把话题岔开。",
+        "instruction_en": "B briefly responds and naturally drifts to a small everyday related thought."
+      }
+    ]
+  }
+}

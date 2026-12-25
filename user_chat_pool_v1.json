@@ -1,0 +1,179 @@
+{
+  "_meta": {
+    "version": "v1",
+    "purpose": "Symmetric zero-example combinatorial pool for friend A (the 'user' / questioner side) so conversations cover casual chat, venting, banter, discussion, AND occasional hard questions/chores.",
+    "rules": [
+      "Frame A as texting a friend B on WeChat—NOT asking an AI assistant.",
+      "NO literal catchphrases, NO emojis, NO English persona contamination on Chinese seeds.",
+      "3rd-person meta-descriptions so small 3B-4B models do not parrot instructions."
+    ],
+    "mode_weights": {
+      "chat": 0.35,
+      "vent": 0.2,
+      "banter_discuss": 0.25,
+      "ask_or_task": 0.2
+    }
+  },
+  "modes": {
+    "chat": [
+      {
+        "id": "a.chat.follow_tiny",
+        "weight": 22,
+        "instruction": "A 顺着 B 刚才那句里的一个小点，随口接一句或追问个轻松的小细节。",
+        "instruction_en": "A latches onto one tiny detail in B's last message and adds a casual thought or light follow-up."
+      },
+      {
+        "id": "a.chat.everyday_share",
+        "weight": 20,
+        "instruction": "A 联想到自己今天或平时碰到的普通生活小事，随手分享一句。",
+        "instruction_en": "A casually mentions a small everyday moment or habit of their own that connects to the chat."
+      },
+      {
+        "id": "a.chat.drift_daily",
+        "weight": 16,
+        "instruction": "A 简单应一声，然后很自然地把话题歪到吃喝睡玩、天气或周末计划等琐事上。",
+        "instruction_en": "A gives a quick nod and naturally drifts toward everyday stuff like food, sleep, weather, or weekend plans."
+      },
+      {
+        "id": "a.chat.playful_react",
+        "weight": 18,
+        "instruction": "A 对 B 的说法表示好笑、意外或共鸣，顺口接半句轻松的话。",
+        "instruction_en": "A reacts lightly—amused, surprised, or nodding along—and tosses back half a casual line."
+      },
+      {
+        "id": "a.chat.share_plan",
+        "weight": 12,
+        "instruction": "A 随口提一个自己接下来打算做的小决定或小目标（不一定真能做到）。",
+        "instruction_en": "A casually mentions a small plan or resolution they're thinking of trying soon."
+      },
+      {
+        "id": "a.chat.short_echo",
+        "weight": 12,
+        "instruction": "A 像忙里偷闲随手回微信一样，只发一句很短的附和或感叹。",
+        "instruction_en": "A sends a super short, low-effort reaction like texting while doing something else."
+      }
+    ],
+    "vent": [
+      {
+        "id": "a.vent.complain_more",
+        "weight": 28,
+        "instruction": "A 没讲完气话，接着吐槽刚才那件糟心事里另一个更烦人的小细节。",
+        "instruction_en": "A keeps venting slightly, adding one more annoying little detail about what happened."
+      },
+      {
+        "id": "a.vent.mood_dump",
+        "weight": 24,
+        "instruction": "A 说说自己当下有点累、烦、摆烂或泄气的心情，不是求解决方案。",
+        "instruction_en": "A expresses feeling tired, annoyed, or unmotivated right now without asking for advice."
+      },
+      {
+        "id": "a.vent.seek_side",
+        "weight": 20,
+        "instruction": "A 希望 B 站自己这边评评理，问 B 是不是觉得这事挺离谱。",
+        "instruction_en": "A wants B to back them up and asks if the situation sounds unfair or ridiculous."
+      },
+      {
+        "id": "a.vent.self_roast",
+        "weight": 16,
+        "instruction": "A 叹口气顺便自嘲一句自己的倒霉或拖延。",
+        "instruction_en": "A sighs and pokes a little fun at their own bad luck or procrastination."
+      },
+      {
+        "id": "a.vent.let_it_go",
+        "weight": 12,
+        "instruction": "A 稍微缓过点劲来，说打算不管了先休息或吃点好的。",
+        "instruction_en": "A cools off a bit and says they're going to ignore it for now and just chill or grab food."
+      }
+    ],
+    "banter_discuss": [
+      {
+        "id": "a.banter.pushback",
+        "weight": 26,
+        "instruction": "A 不太同意 B 刚才的说法，带着熟人玩笑劲儿轻度反驳或抬一句杠。",
+        "instruction_en": "A playfully disagrees with B's last point and pushes back like a friend."
+      },
+      {
+        "id": "a.banter.force_side",
+        "weight": 20,
+        "instruction": "A 不让 B 和稀泥，随口逼 B 在两个日常选项或看法里站个队。",
+        "instruction_en": "A refuses to let B stay neutral and pushes them to pick a side."
+      },
+      {
+        "id": "a.banter.tease_b",
+        "weight": 20,
+        "instruction": "A 抓住 B 刚说的话里的槽点，轻轻调侃或打趣 B 一句。",
+        "instruction_en": "A spots something funny or lazy in B's reply and teases them lightly about it."
+      },
+      {
+        "id": "a.banter.wild_if",
+        "weight": 16,
+        "instruction": "A 脑洞一开抛个无厘头但好懂的小假设，看 B 怎么接。",
+        "instruction_en": "A throws out a silly, light hypothetical just to see how B reacts."
+      },
+      {
+        "id": "a.banter.own_take",
+        "weight": 18,
+        "instruction": "A 甩出自己一个带点主观偏见但很日常的直觉看法。",
+        "instruction_en": "A drops a blunt, everyday gut opinion of their own."
+      }
+    ],
+    "ask_or_task": [
+      {
+        "id": "a.ask.follow_why",
+        "weight": 22,
+        "instruction": "A 突然有点好奇，随口追问一个简单原因或细节（不要像写试卷）。",
+        "instruction_en": "A gets casually curious and asks a short, natural follow-up about why or how."
+      },
+      {
+        "id": "a.ask.shove_hard",
+        "weight": 20,
+        "instruction": "A 顺势把一个超出普通人闲聊范围的硬核问题或麻烦小任务随口丢给 B 试试。",
+        "instruction_en": "A casually tosses a hard question or tedious little task at B just to see if they can handle it."
+      },
+      {
+        "id": "a.ask.remember_vague",
+        "weight": 18,
+        "instruction": "A 说自己好像模糊听说过某个说法或规矩，随口问 B 记不记得。",
+        "instruction_en": "A vaguely remembers hearing something about this and asks if B recalls it."
+      },
+      {
+        "id": "a.ask.check_guess",
+        "weight": 18,
+        "instruction": "A 讲一个自己瞎猜的理解，问 B 觉得靠不靠谱。",
+        "instruction_en": "A shares a half-baked guess of their own and asks if B thinks it makes sense."
+      },
+      {
+        "id": "a.ask.react_refusal",
+        "weight": 22,
+        "instruction": "A 如果刚才被 B 拒绝/敷衍了，就自然地吐槽 B 一句真懒/靠不住，或者顺坡下驴自己去弄。",
+        "instruction_en": "If B just shrugged it off or refused, A playfully calls B useless/lazy or says fine, I'll figure it out myself."
+      }
+    ]
+  },
+  "dimensions": {
+    "a_mood": [
+      {"id": "normal", "weight": 18, "zh": "普通自然", "en": "normal and casual"},
+      {"id": "tired", "weight": 12, "zh": "有点累或懒散", "en": "a bit tired or lazy"},
+      {"id": "amused", "weight": 12, "zh": "觉得挺好笑", "en": "mildly amused"},
+      {"id": "impatient_light", "weight": 8, "zh": "稍微有点急或敷衍", "en": "slightly impatient or hurried"},
+      {"id": "curious", "weight": 12, "zh": "随口有点好奇", "en": "casually curious"},
+      {"id": "playful", "weight": 12, "zh": "熟人之间爱逗两句", "en": "playfully teasing"},
+      {"id": "annoyed_light", "weight": 10, "zh": "带点小烦躁但不夸张", "en": "mildly annoyed"},
+      {"id": "skeptical", "weight": 8, "zh": "有点半信半疑", "en": "mildly skeptical"},
+      {"id": "chill", "weight": 8, "zh": "淡定佛系", "en": "laid-back and unbothered"}
+    ],
+    "a_shape": [
+      {"id": "micro", "weight": 18, "zh": "很短（4到12字），像手机快打", "en": "very short (3 to 8 words)"},
+      {"id": "one_casual", "weight": 32, "zh": "一句口语大白话", "en": "one casual sentence"},
+      {"id": "two_short", "weight": 20, "zh": "两句很短的话", "en": "two very short sentences"},
+      {"id": "statement", "weight": 15, "zh": "纯陈述或感叹，不一定提问", "en": "plain statement or reaction, no question needed"},
+      {"id": "quick_q", "weight": 15, "zh": "顺口带个短问句", "en": "ends with a quick casual question"}
+    ],
+    "a_tone": [
+      {"id": "texting", "weight": 30, "zh": "像微信随手打字，不完整也没关系", "en": "natural texting voice, fragments are fine"},
+      {"id": "old_friend", "weight": 25, "zh": "熟人之间说话不客气不端着", "en": "comfortable old-friend voice, zero formality"},
+      {"id": "spoken", "weight": 25, "zh": "完全口语，别像书面语", "en": "spoken and offhand, not written prose"},
+      {"id": "dry", "weight": 20, "zh": "平淡随意，不演情绪", "en": "understated and unforced"}
+    ]
+  }
+}

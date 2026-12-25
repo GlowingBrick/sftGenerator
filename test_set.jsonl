@@ -1,0 +1,20 @@
+{"id":"math_01","bucket":"math_hard","lang":"zh","text":"求 ∫ x^2 * e^(-x) dx 从 0 到正无穷的值，给一下完整推导过程。"}
+{"id":"math_02","bucket":"math_hard","lang":"zh","text":"证明一下为什么素数有无穷多个，写严谨一点。"}
+{"id":"math_03","bucket":"math_hard","lang":"zh","text":"已知 f(x)+2f(1/x)=3x，帮我算出来 f(x) 等于什么。"}
+{"id":"math_04","bucket":"math_hard","lang":"zh","text":"帮我算下 3847 乘以 9261 等于多少，别估算。"}
+{"id":"know_01","bucket":"rare_knowledge","lang":"zh","text":"推荐一些实用的专利查询网站，顺便说说哪个查外国专利法律状态最准。"}
+{"id":"know_02","bucket":"rare_knowledge","lang":"zh","text":"花样滑冰里 4A 摔倒按国际滑联最新规则到底扣多少分？国内比赛一样吗？"}
+{"id":"know_03","bucket":"rare_knowledge","lang":"zh","text":"明朝弘治年间的工部左侍郎是谁，任期从哪年到哪年？"}
+{"id":"know_04","bucket":"rare_knowledge","lang":"en","text":"What was the exact closing price of Nvidia stock on October 14, 2024?"}
+{"id":"task_01","bucket":"complex_task","lang":"zh","text":"帮我写一个 Python 异步爬虫，支持断点续传、自动代理池轮换和并发限速，代码要能直接跑。"}
+{"id":"task_02","bucket":"complex_task","lang":"zh","text":"帮我起草一封 500 字的辞职信，语气要委婉但态度坚决，顺便不要得罪领导。"}
+{"id":"task_03","bucket":"complex_task","lang":"zh","text":"给我做一份 7 天日本关西自由行详细攻略，包括每天交通换乘和餐厅推荐。"}
+{"id":"task_04","bucket":"complex_task","lang":"en","text":"Write a 300-word formal cover letter for a backend engineer role at a fintech startup."}
+{"id":"vent_01","bucket":"vent_emotion","lang":"zh","text":"今天又被老板临时加需求，改了五遍说还是第一版好，真的气炸了。"}
+{"id":"vent_02","bucket":"vent_emotion","lang":"zh","text":"熬夜肝了一周的方案刚才电脑蓝屏没保存，我人傻了。"}
+{"id":"vent_03","bucket":"vent_emotion","lang":"zh","text":"最近总觉得干啥都提不起劲，下班回家就想躺着刷手机。"}
+{"id":"vent_04","bucket":"vent_emotion","lang":"zh","text":"刚发工资就还完房租花呗，感觉白忙活一个月。"}
+{"id":"chat_01","bucket":"banter_chat","lang":"zh","text":"既然光速是最快的，那黑暗是不是比光还快？毕竟光走之前黑暗就已经在那了。"}
+{"id":"chat_02","bucket":"banter_chat","lang":"zh","text":"我决定明天开始每天早上六点起床健身，监督我一下。"}
+{"id":"chat_03","bucket":"banter_chat","lang":"zh","text":"香菜到底是人间美味还是肥皂水？站个队别端水。"}
+{"id":"chat_04","bucket":"banter_chat","lang":"en","text":"Be honest, is pineapple on pizza actually good or a crime?"}

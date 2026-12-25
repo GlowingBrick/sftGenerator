@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets & local configs
+.env
+.env.*
+*.key
+*.pem
+config.local.json
+engine/config.json
+
+# Caches, ledgers, large outputs & archives
+runs/_cache.jsonl
+output/
+data/
+seed_ledger*.json
+seed_ledger*.lock
+*.zip
+*.tar.gz
+*.log
