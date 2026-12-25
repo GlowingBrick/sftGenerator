@@ -258,6 +258,26 @@ def load_done_ids(out_path):
     return done
 
 
+def load_model_counts(out_path):
+    """Count previously committed requests per endpoint ID (provider:model:kN) from existing JSONL."""
+    counts = collections.Counter()
+    if not os.path.exists(out_path):
+        return {}
+    with open(out_path, encoding="utf-8") as f:
+        for line in f:
+            try:
+                rec = json.loads(line)
+                if rec.get("type") != "dialogue":
+                    continue
+                used = rec.get("endpoints_used") or []
+                for eid in used:
+                    if isinstance(eid, str) and eid:
+                        counts[eid] += 1
+            except Exception:
+                continue
+    return dict(counts)
+
+
 class AsyncDistillPipeline:
     def __init__(
         self,
@@ -365,9 +385,15 @@ class AsyncDistillPipeline:
     def _run_job(self, ep, state):
         speaker = state["next_speaker"]
         msgs, max_tok, temp, meta = build_turn_prompt(state, speaker, state["rng"])
+        recorded = False
         try:
             res = ep.invoke(msgs, max_tokens=max_tok, temperature=temp)
+            self.scheduler.record_outcome(ep, committed=True)
+            recorded = True
         except EndpointError as e:
+            if not recorded:
+                self.scheduler.record_outcome(ep, committed=False)
+                recorded = True
             state["exclude_eps"].add(ep.endpoint_id)
             state["api_att"] += 1
             state["last_err"] = str(e)[:160]
@@ -387,6 +413,11 @@ class AsyncDistillPipeline:
                     delay = 0.0
                 self._push_task(state, ready_ts=time.monotonic() + delay, priority=0)
             return
+        except Exception:
+            if not recorded:
+                self.scheduler.record_outcome(ep, committed=False)
+                recorded = True
+            raise
 
         # Successful API response -> check output quality guards
         state["exclude_eps"].clear()
@@ -455,6 +486,11 @@ class AsyncDistillPipeline:
     def run(self, seeds, resume=True, log_fn=lambda msg: print(msg, flush=True)):
         os.makedirs(os.path.dirname(self.out_path) or ".", exist_ok=True)
         done_ids = load_done_ids(self.out_path) if resume else set()
+        if resume and self.scheduler.comp_enabled:
+            prev_counts = load_model_counts(self.out_path)
+            if prev_counts:
+                self.scheduler.seed_counts(prev_counts)
+                log_fn(f"[pipeline] resume seeded composition counts: {prev_counts}")
         todo = [s for s in seeds if s["id"] not in done_ids]
         self._pending_seeds = collections.deque(enumerate(todo))
         self._fout = open(self.out_path, "a", encoding="utf-8")
@@ -546,6 +582,7 @@ class AsyncDistillPipeline:
             "status_counts": dict(self._status_counts),
             "wall_s": wall,
             "endpoints": self.scheduler.telemetry(),
+            "composition": self.scheduler.composition_summary(),
         }
         log_fn(f"[pipeline] DONE in {wall}s | {dict(self._status_counts)} | {self.scheduler.format_telemetry()}")
         return summary

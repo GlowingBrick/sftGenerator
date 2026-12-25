@@ -1,0 +1,39 @@
+{
+  "_comment": "Provider-level connection & default resilience settings. NEVER commit raw API keys; reference env vars only.",
+  "siliconflow": {
+    "base_url": "https://api.siliconflow.cn/v1/chat/completions",
+    "api_keys_env": "SF_API_KEYS",
+    "api_key_env": "SF_API_KEY",
+    "thinking_mode": "enable_thinking",
+    "enable_thinking": false,
+    "timeout": 28.0,
+    "backoff_base": 1.5,
+    "backoff_cap": 30.0,
+    "cb_fail_threshold": 5,
+    "cb_open_s": 20.0
+  },
+  "sensenova": {
+    "base_url": "https://token.sensenova.cn/v1/chat/completions",
+    "api_keys_env": "SN_API_KEYS",
+    "api_key_env": "SN_API_KEY",
+    "thinking_mode": "thinking_disabled",
+    "enable_thinking": false,
+    "timeout": 22.0,
+    "backoff_base": 2.0,
+    "backoff_cap": 40.0,
+    "cb_fail_threshold": 4,
+    "cb_open_s": 25.0
+  },
+  "nvidia": {
+    "base_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+    "api_keys_env": "NV_API_KEYS",
+    "api_key_env": "NV_API_KEY",
+    "thinking_mode": "reasoning_effort",
+    "enable_thinking": false,
+    "timeout": 25.0,
+    "backoff_base": 2.0,
+    "backoff_cap": 45.0,
+    "cb_fail_threshold": 3,
+    "cb_open_s": 30.0
+  }
+}

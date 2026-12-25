@@ -1,0 +1,83 @@
+{
+  "_comment": "Model catalog. Toggle enabled, adjust roles/weight/concurrency here without touching Python code.",
+  "models": [
+    {
+      "provider": "siliconflow",
+      "model": "THUDM/GLM-4-9B-0414",
+      "roles": ["A", "B"],
+      "weight": 1.2,
+      "max_share": 0.50,
+      "max_concurrency": 4,
+      "init_concurrency": 2,
+      "min_interval_s": 0.45,
+      "aimd_success_step": 15,
+      "enabled": true,
+      "note": "Very obedient short/casual WeChat cadence; free-tier RPM capped conservatively."
+    },
+    {
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3-8B",
+      "roles": ["A", "B"],
+      "weight": 1.0,
+      "max_concurrency": 4,
+      "init_concurrency": 2,
+      "min_interval_s": 0.45,
+      "aimd_success_step": 15,
+      "enabled": true,
+      "note": "Balanced Chinese/English naturalness; shares SiliconFlow account RPM with GLM."
+    },
+    {
+      "provider": "sensenova",
+      "model": "sensenova-6.9-flash",
+      "roles": ["A", "B"],
+      "weight": 1.1,
+      "thinking_mode": "thinking_disabled",
+      "max_concurrency": 8,
+      "init_concurrency": 4,
+      "min_interval_s": 0.15,
+      "aimd_success_step": 12,
+      "enabled": true,
+      "note": "Measured 80.3 tok/s @ conc=4, 8/8 ok @ conc=8, 14/16 @ conc=16."
+    },
+    {
+      "provider": "sensenova",
+      "model": "deepseek-flash",
+      "roles": ["A", "B"],
+      "weight": 1.0,
+      "thinking_mode": "thinking_disabled",
+      "max_concurrency": 6,
+      "init_concurrency": 3,
+      "min_interval_s": 0.25,
+      "aimd_success_step": 12,
+      "enabled": true,
+      "note": "Verified on SenseNova with thinking: {type: disabled} (1.48s, rt=0)."
+    },
+    {
+      "provider": "sensenova",
+      "model": "sensenova-6.8-flash-lite",
+      "roles": ["A", "B"],
+      "weight": 0.4,
+      "thinking_mode": "thinking_disabled",
+      "max_concurrency": 2,
+      "init_concurrency": 1,
+      "min_interval_s": 0.65,
+      "aimd_success_step": 15,
+      "enabled": false,
+      "note": "Great warmth/quality but tight RPM & tail latency; replaced by 6.9-flash by default."
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "roles": ["A", "B"],
+      "weight": 0.35,
+      "max_share": 0.25,
+      "thinking_mode": "reasoning_effort",
+      "max_concurrency": 6,
+      "init_concurrency": 3,
+      "min_interval_s": 0.2,
+      "aimd_success_step": 10,
+      "enabled": true,
+      "note": "Measured 112.6 tok/s @ conc=3, 8/8 ok @ conc=8. Low weight for Chinese diversity + strong English."
+    }
+  ]
+}

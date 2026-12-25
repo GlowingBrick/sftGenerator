@@ -79,8 +79,12 @@ def _make_mock_scheduler():
 
 
 def main():
+    cfg_dir = os.path.join(HERE, "config")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default=os.path.join(HERE, "engine", "config.example.json"))
+    ap.add_argument("--providers", default=os.path.join(cfg_dir, "providers.example.json"))
+    ap.add_argument("--models", default=os.path.join(cfg_dir, "models.example.json"))
+    ap.add_argument("--pipeline", default=os.path.join(cfg_dir, "pipeline.example.json"))
+    ap.add_argument("--config", default="", help="Legacy single-file config override (optional)")
     ap.add_argument("--seeds", default=os.path.join(HERE, "test_set.jsonl"))
     ap.add_argument("--out", default=os.path.join(HERE, "runs", "prod_out.jsonl"))
     ap.add_argument("--limit", type=int, default=0)
@@ -92,14 +96,27 @@ def main():
     ap.add_argument("--mock", action="store_true")
     args = ap.parse_args()
 
-    cfg = {}
+    pcfg = {}
     if not args.mock:
-        cfg = json.load(open(args.config, encoding="utf-8"))
-        scheduler = MultiTokenScheduler.from_config(cfg, allow_missing_keys=True)
+        if args.config:
+            cfg = json.load(open(args.config, encoding="utf-8"))
+            pcfg = cfg.get("pipeline", {})
+            scheduler = MultiTokenScheduler.from_config(
+                cfg, allow_missing_keys=True, composition=pcfg.get("composition")
+            )
+        else:
+            providers_cfg = json.load(open(args.providers, encoding="utf-8"))
+            models_cfg = json.load(open(args.models, encoding="utf-8"))
+            if os.path.exists(args.pipeline):
+                pcfg = json.load(open(args.pipeline, encoding="utf-8"))
+            scheduler = MultiTokenScheduler.from_files(
+                providers_cfg,
+                models_cfg,
+                allow_missing_keys=True,
+                composition=pcfg.get("composition"),
+            )
     else:
         scheduler = _make_mock_scheduler()
-
-    pcfg = cfg.get("pipeline", {})
     stop_event = threading.Event()
 
     def _handle_sig(_sig, _frame):

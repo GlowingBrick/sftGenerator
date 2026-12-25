@@ -1,0 +1,20 @@
+{
+  "rounds": 9,
+  "min_usable_rounds": 5,
+  "max_active_dialogues": 32,
+  "max_workers": 28,
+  "max_quality_retries": 2,
+  "max_api_retries": 4,
+  "allow_failover": true,
+  "telemetry_interval_s": 10.0,
+  "seed": 20261225,
+  "composition": {
+    "enabled": true,
+    "default_max_share": 0.60,
+    "warmup_requests": 20,
+    "slack": 2,
+    "pressure_alpha": 1.5,
+    "window_size": 100,
+    "window_slack": 0.10
+  }
+}

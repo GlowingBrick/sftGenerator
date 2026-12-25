@@ -55,6 +55,7 @@ class EndpointState:
         cb_fail_threshold=5,
         cb_open_s=20.0,
         aimd_success_step=6,
+        max_share=None,
         transport=None,
     ):
         self.endpoint_id = endpoint_id
@@ -77,6 +78,13 @@ class EndpointState:
         self.cb_fail_threshold = max(1, int(cb_fail_threshold))
         self.cb_open_s = float(cb_open_s)
         self.aimd_success_step = max(1, int(aimd_success_step))
+        if max_share is not None:
+            ms = float(max_share)
+            if not (0.0 < ms <= 1.0):
+                raise ValueError(f"max_share must be in (0, 1], got {max_share!r} for {endpoint_id}")
+            self.max_share = ms
+        else:
+            self.max_share = None
         # Optional callable(endpoint, payload, timeout) -> dict for mock/unit testing
         self._transport = transport
 

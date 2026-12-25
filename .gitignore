@@ -12,6 +12,8 @@ venv/
 *.pem
 config.local.json
 engine/config.json
+config/*.json
+!config/*.example.json
 
 # Caches, ledgers, large outputs & archives
 runs/_cache.jsonl
